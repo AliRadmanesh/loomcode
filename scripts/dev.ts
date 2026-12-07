@@ -1,7 +1,12 @@
 import { existsSync } from "node:fs";
 
 const week = process.argv[2];
-const target = week ? `${week}/src/agent.ts` : "src/agent.ts";
+// A week with a web UI (week-02+) has a server.ts entry; CLI weeks use src/agent.ts.
+const target = !week
+  ? "src/agent.ts"
+  : existsSync(`${week}/server.ts`)
+    ? `${week}/server.ts`
+    : `${week}/src/agent.ts`;
 
 if (!existsSync(target)) {
   console.error(`No agent found at ${target}`);
