@@ -16,7 +16,10 @@ export function addElements(api: ExcalidrawImperativeAPI, input: unknown): AddRe
   const problem = checkSpecs(new Set(existing.map((e) => e.id)), specs);
   if (problem) return { added: [], error: problem };
 
-  const created = convertToExcalidrawElements(toSkeletons(specs));
+  // regenerateIds defaults to true, which silently replaces the ids the model
+  // chose with random ones. We need them kept: the model refers to elements by
+  // id (duplicate check, and later arrows and updates).
+  const created = convertToExcalidrawElements(toSkeletons(specs), { regenerateIds: false });
   api.updateScene({
     elements: [...existing, ...created],
     // Makes the agent's drawing undoable with Cmd+Z, like a hand-drawn shape.
