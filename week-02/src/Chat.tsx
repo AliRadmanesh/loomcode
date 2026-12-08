@@ -37,7 +37,7 @@ export function Chat() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Describe a diagram…"
-          style={{ flex: 1, padding: 8 }}
+          style={{ flex: 1, minWidth: 0, padding: 8 }}
           autoFocus
         />
         {busy ? (
