@@ -4,7 +4,7 @@ import { Board } from "./Board";
 import { Chat } from "./Chat";
 
 export function App() {
-  // Filled in by <Board/> once Excalidraw mounts. Step 3's tools will use it.
+  // Filled in by <Board/> once Excalidraw mounts. The chat's tools draw through it.
   const apiRef = useRef<ExcalidrawImperativeAPI | null>(null);
 
   return (
@@ -14,7 +14,7 @@ export function App() {
         <Board apiRef={apiRef} />
       </div>
       <div style={{ flex: 1, minWidth: 0, height: "100%", borderLeft: "1px solid #ddd" }}>
-        <Chat />
+        <Chat apiRef={apiRef} />
       </div>
     </div>
   );
